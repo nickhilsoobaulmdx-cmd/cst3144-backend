@@ -64,6 +64,25 @@ app.get('/lessons', async function(request, response) {
     }
 });
 
+// GET: search lessons (challenge task)
+// Example: /search?q=port finds lessons with "port" in subject, location, price or spaces
+app.get('/search', async function(request, response) {
+    try {
+        let searchText = (request.query.q || "").toLowerCase();
+        let collection = await db.collection("lessons");
+        let lessons = await collection.find({}).toArray();
+        let results = lessons.filter(function(lesson) {
+            return lesson.subject.toLowerCase().includes(searchText) ||
+                   lesson.location.toLowerCase().includes(searchText) ||
+                   String(lesson.price).includes(searchText) ||
+                   String(lesson.spaces).includes(searchText);
+        });
+        response.send(results);
+    } catch (err) {
+        response.status(500).send("Error searching lessons");
+    }
+});
+
 // POST: save a new order
 app.post("/orders", async function(request, response){
     try {
