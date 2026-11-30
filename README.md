@@ -12,6 +12,8 @@ Live: https://m00969005-after-school.onrender.com/lessons
 - GET /orders - all orders
 - GET /images/<file> - lesson images
 
+- GET /search?q=... - search lessons (challenge)
+
 ## Middleware
 - Logger (morgan + console.log)
 - Static files for images, with "Image not found" error
